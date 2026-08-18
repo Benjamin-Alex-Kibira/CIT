@@ -1,0 +1,21 @@
+#!/bin/sh
+
+# Populate an empty commit message with a useful summary based on staged files.
+# Explicit messages remain untouched.
+MESSAGE_FILE="$1"
+
+if [ -s "$MESSAGE_FILE" ] && grep -q '[^[:space:]]' "$MESSAGE_FILE"; then
+  exit 0
+fi
+
+FILES=$(git diff --cached --name-only)
+MESSAGE="chore: update CIT website"
+
+case "$FILES" in
+  *index.html*) MESSAGE="feat: update CIT website content" ;;
+  *styles.css*) MESSAGE="feat: update CIT website design" ;;
+  *script.js*) MESSAGE="feat: update CIT website interactions" ;;
+  *README.md*) MESSAGE="docs: update CIT project notes" ;;
+esac
+
+printf '%s\n' "$MESSAGE" > "$MESSAGE_FILE"
