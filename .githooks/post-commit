@@ -1,0 +1,9 @@
+#!/bin/sh
+
+# Push each successful local commit to its configured upstream branch.
+BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null) || exit 0
+REMOTE=$(git config --get "branch.$BRANCH.remote")
+
+if [ -n "$REMOTE" ]; then
+  git push -u "$REMOTE" "$BRANCH"
+fi
