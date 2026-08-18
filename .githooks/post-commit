@@ -4,6 +4,10 @@
 BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null) || exit 0
 REMOTE=$(git config --get "branch.$BRANCH.remote")
 
+if [ -z "$REMOTE" ]; then
+  REMOTE=$(git remote | head -n 1)
+fi
+
 if [ -n "$REMOTE" ]; then
   git push -u "$REMOTE" "$BRANCH"
 fi
